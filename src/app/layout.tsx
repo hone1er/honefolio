@@ -1,17 +1,33 @@
 import "~/styles/globals.css";
 
-import { GeistSans } from "geist/font/sans";
-import Link from "next/link";
-import { Web3Provider } from "~/context/web3";
-import { Toaster } from "~/components/ui/toaster";
 import { Analytics } from "@vercel/analytics/react";
+import type { Metadata, Viewport } from "next";
+import { Archivo } from "next/font/google";
+import { SiteFooter } from "~/components/site/siteFooter";
+import { SiteHeader } from "~/components/site/siteHeader";
+import { site } from "~/content/site";
 
-export const metadata = {
-  title: "Joe V. - Software Engineer",
-  description:
-    "Joe V. is a software engineer specializing in web development and blockchain technologies.",
-  icons: [{ rel: "icon", url: "/favicon.ico" }],
+const archivo = Archivo({
+  subsets: ["latin"],
+  axes: ["wdth"],
+  variable: "--font-archivo",
+});
+
+const description =
+  "Joe Villavicencio is a full-stack product engineer in Oakland who builds web products in TypeScript and React. Looking for a full-time role in the Bay Area or remote.";
+
+export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
+  title: {
+    default: `${site.name}, ${site.role.toLowerCase()}`,
+    template: `%s | ${site.name}`,
+  },
+  description,
+  openGraph: { type: "website", siteName: site.name },
+  twitter: { card: "summary_large_image", creator: "@hone1er" },
 };
+
+export const viewport: Viewport = { themeColor: "#f7bd1d" };
 
 export default function RootLayout({
   children,
@@ -19,65 +35,21 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html
-      lang="en"
-      className={`${GeistSans.variable} scrollbar scroll-smooth transition-transform duration-500`}
-    >
-      <body>
-        <div className="flex min-h-[100dvh] flex-col bg-[#1e1e1e] text-white">
-          <header className="flex h-14 items-center justify-between px-4 lg:px-6">
-            <Link className="flex items-center gap-2" href="/">
-              <GamepadIcon className="h-6 w-6 text-[#ffd700]" />
-              <span className="text-2xl font-bold">Joe V.</span>
-            </Link>
-            <nav className="hidden gap-4 lg:flex">
-              <Link
-                className="text-sm font-medium hover:text-[#ffd700]"
-                href="/"
-              >
-                Home
-              </Link>
-              <Link
-                className="text-sm font-medium hover:text-[#ffd700]"
-                href="/web3"
-              >
-                Web3
-              </Link>
-              <Link
-                className="text-sm font-medium hover:text-[#ffd700]"
-                href="/open-source"
-              >
-                Open Source
-              </Link>
-            </nav>
-          </header>
-          <Web3Provider>{children}</Web3Provider>
-          <Toaster />
-        </div>
+    <html lang="en" className={archivo.variable}>
+      <body className="flex min-h-dvh flex-col font-sans antialiased">
+        <a
+          href="#main"
+          className="sr-only rounded bg-foreground text-background focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:px-4 focus:py-3"
+        >
+          Skip to content
+        </a>
+        <SiteHeader />
+        <main id="main" tabIndex={-1} className="flex-1 focus:outline-none">
+          {children}
+        </main>
+        <SiteFooter />
         <Analytics />
       </body>
     </html>
-  );
-}
-function GamepadIcon({ ...props }) {
-  return (
-    <svg
-      {...props}
-      xmlns="http://www.w3.org/2000/svg"
-      width="24"
-      height="24"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <line x1="6" x2="10" y1="12" y2="12" />
-      <line x1="8" x2="8" y1="10" y2="14" />
-      <line x1="15" x2="15.01" y1="13" y2="13" />
-      <line x1="18" x2="18.01" y1="11" y2="11" />
-      <rect width="20" height="12" x="2" y="6" rx="2" />
-    </svg>
   );
 }

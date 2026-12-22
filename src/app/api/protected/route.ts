@@ -1,7 +1,8 @@
 import { getServerSession } from "next-auth";
-import { NextRequest, NextResponse } from "next/server";
+import { NextResponse } from "next/server";
+import { site } from "~/content/site";
 
-export async function GET(request: NextRequest) {
+export async function GET() {
   const session = await getServerSession();
   if (!session) {
     return NextResponse.json({
@@ -9,8 +10,7 @@ export async function GET(request: NextRequest) {
     });
   }
   return NextResponse.json({
-    title: "This is protected content!",
-    content:
-      "Contact me at honeoner@gmail.com so I can implement SIWE for you! 🎉",
+    title: "You're in",
+    content: `The server checked your signature and let you through. Want this in your product? Email me at ${site.email}.`,
   });
 }

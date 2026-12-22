@@ -21,7 +21,7 @@ export function Toaster() {
             <div className="flex flex-col gap-2">
               {title && <ToastTitle>{title}</ToastTitle>}
               {description && (
-                <ToastDescription className="text-ellipsis break-all">
+                <ToastDescription className="line-clamp-4 break-words">
                   {description}
                 </ToastDescription>
               )}
