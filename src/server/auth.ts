@@ -5,11 +5,16 @@ import {
   type NextAuthOptions,
 } from "next-auth";
 import { type Adapter } from "next-auth/adapters";
+import { decode } from "next-auth/jwt";
 import Credentials from "next-auth/providers/credentials";
+import { cookies } from "next/headers";
 import { SiweMessage } from "siwe";
 import { createPublicClient, http } from "viem";
 import { baseSepolia } from "viem/chains";
 import { db } from "~/server/db";
+
+/** Encrypted cookie holding the nonce this browser was given to sign. */
+export const NONCE_COOKIE = "siwe-nonce";
 
 /**
  * Module augmentation for `next-auth` types. Allows us to add custom properties to the `session`
@@ -88,6 +93,16 @@ export const authOptions: NextAuthOptions = {
           const nextAuthUrl = process.env.DOMAIN;
 
           if (siwe.domain !== nextAuthUrl) {
+            return null;
+          }
+
+          // Only the browser that was given this nonce can use it, within ten minutes.
+          const issued = await decode({
+            token: cookies().get(NONCE_COOKIE)?.value,
+            secret: process.env.NEXTAUTH_SECRET ?? "",
+          });
+          cookies().delete(NONCE_COOKIE);
+          if (!issued || siwe.nonce !== issued.nonce) {
             return null;
           }
 

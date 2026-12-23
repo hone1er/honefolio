@@ -1,29 +1,28 @@
-# Create T3 App
+# Honefolio
 
-This is a [T3 Stack](https://create.t3.gg/) project bootstrapped with `create-t3-app`.
+My portfolio, live at [honefolio.vercel.app](https://honefolio.vercel.app).
 
-## What's next? How do I make an app with this?
+It's a Next.js site in TypeScript and Tailwind CSS. The wallet demo at `/web3` adds wagmi, viem, Web3Modal and Sign-In with Ethereum through NextAuth.js, and only that page loads them.
 
-We try to keep this project as simple as possible, so you can start with just the scaffolding we set up for you, and add additional things later when they become necessary.
+## Run it
 
-If you are not familiar with the different technologies used in this project, please refer to the respective docs. If you still are in the wind, please join our [Discord](https://t3.gg/discord) and ask for help.
+```bash
+npm install
+cp .env.example .env
+npm run dev
+```
 
-- [Next.js](https://nextjs.org)
-- [NextAuth.js](https://next-auth.js.org)
-- [Prisma](https://prisma.io)
-- [Drizzle](https://orm.drizzle.team)
-- [Tailwind CSS](https://tailwindcss.com)
-- [tRPC](https://trpc.io)
+Open [localhost:3000](http://localhost:3000). To try the wallet demo, fill in `NEXTAUTH_SECRET` and `NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID` in `.env`.
 
-## Learn More
+## Where things are
 
-To learn more about the [T3 Stack](https://create.t3.gg/), take a look at the following resources:
+| What                                                          | Where                                                           |
+| ------------------------------------------------------------- | --------------------------------------------------------------- |
+| Name, role, availability, contact links                       | `src/content/site.ts`                                           |
+| Jobs, open source and skills, for the home page and `/resume` | `src/content/resume.ts`                                         |
+| Projects                                                      | `src/components/site/work.tsx`, with a short list in `hero.tsx` |
+| Colors                                                        | `src/styles/globals.css`                                        |
+| Wallet demo                                                   | `src/app/web3`, `src/components/web3`                           |
+| Resume NFT contract                                           | `resumeNFT`                                                     |
 
-- [Documentation](https://create.t3.gg/)
-- [Learn the T3 Stack](https://create.t3.gg/en/faq#what-learning-resources-are-currently-available) — Check out these awesome tutorials
-
-You can check out the [create-t3-app GitHub repository](https://github.com/t3-oss/create-t3-app) — your feedback and contributions are welcome!
-
-## How do I deploy this?
-
-Follow our deployment guides for [Vercel](https://create.t3.gg/en/deployment/vercel), [Netlify](https://create.t3.gg/en/deployment/netlify) and [Docker](https://create.t3.gg/en/deployment/docker) for more information.
+`/resume` prints to a two-page PDF.

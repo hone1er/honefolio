@@ -1,7 +1,10 @@
 "use client";
 
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { createWeb3Modal } from "@web3modal/wagmi/react";
-import { State, WagmiProvider, createConfig, http } from "wagmi";
+import { SessionProvider } from "next-auth/react";
+import type { PropsWithChildren } from "react";
+import { WagmiProvider, createConfig, http } from "wagmi";
 import {
   arbitrum,
   base,
@@ -10,50 +13,16 @@ import {
   polygon,
   polygonAmoy,
 } from "wagmi/chains";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { PropsWithChildren } from "react";
 import { coinbaseWallet, injected, metaMask } from "wagmi/connectors";
-import { Session } from "next-auth";
-import { SessionProvider } from "next-auth/react";
-import { LensProvider } from "@lens-protocol/react-web";
-import { LensConfig, production, development } from "@lens-protocol/react-web";
-import { bindings } from "@lens-protocol/wagmi";
+import { site } from "~/content/site";
 
-interface Props extends PropsWithChildren {
-  initialState?: State;
-  session?: Session;
-}
-// 0. Setup queryClient
 const queryClient = new QueryClient();
 
-// 1. Get projectId at https://cloud.walletconnect.com
-const projectId = process.env.NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID ?? "";
+// Get a project ID at https://cloud.walletconnect.com
+const projectId = process.env.NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID;
 
-// 2. Create wagmiConfig
-const metadata = {
-  name: "Honefolio",
-  description: "Joe Villavicensio's portfolio",
-  url: "https://honefolio.vercel.app", // origin must match your domain & subdomain
-  icons: ["https://avatars.githubusercontent.com/u/37784886"],
-};
-
-const chains = [
-  baseSepolia,
-  base,
-  polygon,
-  polygonAmoy,
-  mainnet,
-  arbitrum,
-] as const;
-// const config = defaultWagmiConfig({
-//   chains,
-//   projectId: projectId,
-//   metadata,
-//   ssr: true,
-// });
 const config = createConfig({
-  chains,
-
+  chains: [baseSepolia, base, polygon, polygonAmoy, mainnet, arbitrum],
   connectors: [
     coinbaseWallet({
       appName: "Honefolio",
@@ -61,7 +30,7 @@ const config = createConfig({
       preference: "smartWalletOnly",
     }),
     injected(),
-    metaMask(),
+    metaMask({ dappMetadata: { name: "Honefolio", url: site.url } }),
   ],
   ssr: true,
   transports: {
@@ -74,39 +43,41 @@ const config = createConfig({
   },
 });
 
-let lensConfig: LensConfig;
-if (process.env.NODE_ENV === "development") {
-  lensConfig = {
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment , @typescript-eslint/no-unsafe-call
-    bindings: bindings(config),
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
-    environment: production,
-  };
-} else {
-  lensConfig = {
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment , @typescript-eslint/no-unsafe-call
-    bindings: bindings(config),
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
-    environment: production,
-  };
+if (projectId) {
+  createWeb3Modal({
+    metadata: {
+      name: "Honefolio",
+      description: "Joe Villavicencio's portfolio",
+      url: site.url, // origin must match your domain & subdomain
+      icons: [`${site.url}/icon.svg`],
+    },
+    projectId,
+    wagmiConfig: config,
+    enableAnalytics: false,
+    enableOnramp: true,
+    themeMode: "light",
+    themeVariables: {
+      "--w3m-accent": "#15181a",
+      "--w3m-border-radius-master": "1px",
+    },
+  });
 }
 
-// 3. Create modal
-createWeb3Modal({
-  metadata,
-  projectId,
-  wagmiConfig: config,
-  enableAnalytics: false, // Optional - defaults to your Cloud configuration
-  enableOnramp: true,
-});
-
-export function Web3Provider({ initialState, session, children }: Props) {
+/** Wallet and session state for the web3 demo. Only that page loads it. */
+export function Web3Provider({ children }: PropsWithChildren) {
+  if (!projectId) {
+    return (
+      <p className="my-16 max-w-[56ch] border-t pt-6 [overflow-wrap:anywhere]">
+        The wallet part isn&apos;t switched on here. To run it, set
+        NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID.
+      </p>
+    );
+  }
   return (
-    <SessionProvider session={session}>
-      <WagmiProvider initialState={initialState} config={config}>
+    <SessionProvider>
+      <WagmiProvider config={config}>
         <QueryClientProvider client={queryClient}>
-          {/* eslint-disable-next-line @typescript-eslint/no-unsafe-assignment  */}
-          <LensProvider config={lensConfig}>{children}</LensProvider>
+          {children}
         </QueryClientProvider>
       </WagmiProvider>
     </SessionProvider>
