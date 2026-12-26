@@ -236,9 +236,8 @@ export function Work() {
               GitHub stars in its first week.
             </p>
             <p>
-              I also designed printable turntable rigs to hold the phone. The
-              motorized ones are checked in CAD but haven&apos;t been tested on
-              a bench yet.
+              I also designed printable manual and motorized turntable rigs to
+              hold the phone, and built the V1 XL.
             </p>
           </ProjectText>
         </article>
