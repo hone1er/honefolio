@@ -22,23 +22,21 @@ const contact = [
 const projects = [
   {
     title: "Pedal Code Army",
+    date: "2024–2026",
     href: "https://www.pedalcodearmy.com",
-    text: "A shop for 3D-printed moped parts on Next.js and Shopify, with a three.js part viewer and a browser game that simulates tuning a two-stroke engine.",
+    text: "3D-printed moped parts shop on Next.js, Shopify, and Postgres, with a three.js part viewer and a browser game that simulates tuning a two-stroke engine.",
   },
   {
     title: "OrbitScan",
+    date: "2026",
     href: "https://github.com/hone1er/orbitscan-studio",
-    text: "Open-source iPhone app and desktop studio that turn photos into true-to-size 3D scans and editable CAD. 45 GitHub stars in its first week.",
+    text: "Open-source iPhone app, FastAPI studio, and ESP32 turntable rigs that turn photos into true-to-size 3D scans and editable CAD. 60+ GitHub stars.",
   },
   {
     title: "Jarvis for Home Assistant",
+    date: "2026",
     href: "https://github.com/hone1er/ha-automation-advisor",
-    text: "Open-source integration that suggests and fixes home automations with AI, and tests each one against the home's own history first.",
-  },
-  {
-    title: "Lens Transfer",
-    href: "https://github.com/hone1er/lens-transfer",
-    text: "A UI for transferring Lens Protocol profile and handle NFTs, and for managing followers and blocked accounts.",
+    text: "Open-source integration that suggests and fixes home automations with AI, replaying each idea against the home's own history first.",
   },
 ];
 
@@ -72,16 +70,16 @@ function Section({
 
 export default function ResumePage() {
   return (
-    <article className="shell space-y-12 pb-24 pt-10 md:pt-16 print:max-w-none print:space-y-3 print:p-0 print:text-[9.25pt] print:leading-[1.36]">
-      <header className="flex flex-wrap items-end justify-between gap-x-12 gap-y-6 pb-2">
+    <article className="shell space-y-12 pb-24 pt-10 md:pt-16 print:max-w-none print:space-y-2 print:p-0 print:text-[8.5pt] print:leading-[1.28]">
+      <header className="flex flex-wrap items-end justify-between gap-x-12 gap-y-6 pb-2 print:pb-0">
         <div>
-          <h1 className="display text-[10.4vw] sm:text-7xl lg:text-[5.5rem] print:text-[25pt]">
+          <h1 className="display text-[10.4vw] sm:text-7xl lg:text-[5.5rem] print:text-[21pt]">
             {site.name}
           </h1>
-          <p className="mt-3 text-lg md:text-xl print:mt-1 print:text-[11pt]">
+          <p className="mt-3 text-lg md:text-xl print:mt-0.5 print:text-[10pt]">
             {site.role} in {site.location}
           </p>
-          <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-1 print:mt-1 print:gap-x-4">
+          <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-1 print:mt-0.5 print:gap-x-4">
             {contact.map(({ href, label }) => (
               <li key={href}>
                 <a className="link print:no-underline" href={href}>
@@ -101,7 +99,7 @@ export default function ResumePage() {
           {jobs.map(({ company, title, from, to, remote, points }) => (
             <li key={company + title} className="break-inside-avoid">
               <div className="flex flex-wrap items-baseline justify-between gap-x-6">
-                <h3 className="text-lg font-bold print:text-[10.5pt]">
+                <h3 className="text-lg font-bold print:text-[9.5pt]">
                   {title}, {company}
                 </h3>
                 <p className="text-muted-foreground">
@@ -119,16 +117,17 @@ export default function ResumePage() {
         </ol>
       </Section>
 
-      <Section title="Own projects" className="break-inside-avoid">
-        <ul className="space-y-4 print:space-y-1">
-          {projects.map(({ title, href, text }) => (
+      <Section title="Selected projects" className="break-inside-avoid">
+        <ul className="space-y-4 print:space-y-0.5">
+          {projects.map(({ title, date, href, text }) => (
             <li
               key={title}
               className="max-w-[80ch] break-inside-avoid print:max-w-none"
             >
               <a className="link font-bold print:no-underline" href={href}>
                 {title}
-              </a>
+              </a>{" "}
+              <span className="text-muted-foreground">({date})</span>
               <span className="block print:inline print:before:content-['._']">
                 {text}
               </span>
@@ -138,7 +137,7 @@ export default function ResumePage() {
       </Section>
 
       <Section title="Open source" className="break-inside-avoid">
-        <ul className="space-y-4 print:space-y-1">
+        <ul className="space-y-4 print:space-y-0.5">
           {contributions.map(({ project, text, href }) => (
             <li
               key={project}
@@ -149,8 +148,6 @@ export default function ResumePage() {
               </a>
               <span className="block print:inline print:before:content-['._']">
                 {text}
-                {project === "Alchemix" &&
-                  " Deposits to that vault grew 30% within a week."}
               </span>
             </li>
           ))}
@@ -158,7 +155,7 @@ export default function ResumePage() {
       </Section>
 
       <Section title="Skills" className="break-inside-avoid">
-        <dl className="grid gap-x-6 gap-y-2 sm:grid-cols-[7rem_minmax(0,1fr)] print:grid-cols-[4.5rem_minmax(0,1fr)] print:gap-y-0.5">
+        <dl className="grid gap-x-6 gap-y-2 sm:grid-cols-[7.5rem_minmax(0,1fr)] print:grid-cols-[5.5rem_minmax(0,1fr)] print:gap-y-0.5">
           {skills.map(({ area, items }) => (
             <div key={area} className="contents">
               <dt className="font-bold">{area}</dt>

@@ -80,32 +80,7 @@ export function Work() {
     <section id="work" className="shell py-20 md:py-28">
       <h2 className="display text-[min(3rem,13vw)] lg:text-7xl">Work</h2>
 
-      <article
-        id="trails"
-        className="mt-10 grid items-center gap-x-12 gap-y-8 md:mt-14 lg:grid-cols-12"
-      >
-        <ProjectText
-          className="lg:col-span-4"
-          title="Trails"
-          note="At Herd, 2025"
-          links={[{ href: "https://www.herd.eco", label: "Visit Herd" }]}
-        >
-          <p>
-            Trails records the steps someone takes to get a job done on
-            Ethereum, then uses AI to turn them into a small web app with its
-            own interface. Anyone can open a trail and follow the same steps.
-          </p>
-          <p>
-            I built it as a full-stack engineer at Herd, where I also created
-            the component library the team uses across the product.
-          </p>
-        </ProjectText>
-        <div className="lg:col-span-8">
-          <TrailsDiagram />
-        </div>
-      </article>
-
-      <article id="pedal-code-army" className="mt-24 md:mt-36">
+      <article id="pedal-code-army" className="mt-10 md:mt-14">
         <div className="grid gap-4 md:grid-cols-[minmax(0,1.6fr)_minmax(0,0.7174fr)]">
           <Image
             src="/work/ran-when-parked.webp"
@@ -164,6 +139,31 @@ export function Work() {
             your browser as you ride.
           </p>
         </ProjectText>
+      </article>
+
+      <article
+        id="trails"
+        className="mt-24 grid items-center gap-x-12 gap-y-8 md:mt-36 lg:grid-cols-12"
+      >
+        <ProjectText
+          className="lg:col-span-4"
+          title="Trails"
+          note="At Herd, 2025"
+          links={[{ href: "https://www.herd.eco", label: "Visit Herd" }]}
+        >
+          <p>
+            Trails records the steps someone takes to get a job done on
+            Ethereum, then uses AI to turn them into a small web app with its
+            own interface. Anyone can open a trail and follow the same steps.
+          </p>
+          <p>
+            I built it as a full-stack engineer at Herd, where I also created
+            the component library the team uses across the product.
+          </p>
+        </ProjectText>
+        <div className="lg:col-span-8">
+          <TrailsDiagram />
+        </div>
       </article>
 
       <article
@@ -232,8 +232,8 @@ export function Work() {
           >
             <p>
               Photograph an object with an iPhone and get a 3D model in true
-              millimeters, then turn that into CAD you can edit. It got 45
-              GitHub stars in its first week.
+              millimeters, then turn that into CAD you can edit. 60+ GitHub
+              stars.
             </p>
             <p>
               I also designed printable manual and motorized turntable rigs to
@@ -306,7 +306,7 @@ export function Work() {
         <ProjectText
           className="lg:col-span-4"
           title="Honebot"
-          note="In progress. These are renders of the design"
+          note="In progress · Private repo · Renders of the design"
           stack="ROS 2, Python, C++, YOLO and a MuJoCo physics simulator"
           links={[]}
         >

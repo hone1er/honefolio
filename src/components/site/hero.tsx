@@ -6,14 +6,14 @@ import { mailto, site } from "~/content/site";
 /** Jumps to the projects in the Work section, so the ids must match the ones there. */
 const projects = [
   {
-    id: "trails",
-    name: "Trails",
-    text: "At Herd: turns Ethereum tasks into apps anyone can run.",
-  },
-  {
     id: "pedal-code-army",
     name: "Pedal Code Army",
     text: "My shop for 3D-printed moped parts, plus a web game.",
+  },
+  {
+    id: "trails",
+    name: "Trails",
+    text: "At Herd: turns Ethereum tasks into apps anyone can run.",
   },
   {
     id: "interested",
@@ -48,7 +48,8 @@ export function Hero() {
           <div className="lg:col-span-5">
             <p className="heading max-w-[24em] text-2xl lg:text-[1.75rem]">
               I&apos;m Joe Villavicencio. I build web products end to end,
-              mostly in TypeScript and React.
+              mostly in TypeScript and React, alongside Python, AI, and hardware
+              projects.
             </p>
             <p className="mt-4 max-w-[42ch] text-lg">
               I&apos;m looking for {site.availability}.

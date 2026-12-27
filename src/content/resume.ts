@@ -40,10 +40,8 @@ export const employers: Employer[] = [
         from: "Mar 2025",
         to: "Oct 2025",
         points: [
-          "Built Trails, a product that captures the steps someone takes to complete a task on Ethereum and, with the help of AI, turns them into a web app with its own interface.",
-          "Made it possible for anyone to open a trail and follow the same steps through the generated app.",
-          "Created the front-end component library, giving the team one shared set of reusable components across the product.",
-          "Used Cursor and Claude every day for AI-assisted development on the front end and back end.",
+          "Built Trails, a product that captures the steps of an Ethereum task and uses AI to turn them into a standalone web app anyone can open and run.",
+          "Created the shared front-end component library used across the product.",
         ],
       },
     ],
@@ -60,11 +58,10 @@ export const employers: Employer[] = [
         to: "Feb 2025",
         remote: true,
         points: [
-          "Worked closely with the client and the designer to improve user flows and drive sign-ups.",
-          "Built interactive apps that run inside a Farcaster social feed, known as Frames.",
-          "Made the site mobile-first and consistent across browsers, and sped up both the front end and the back end.",
-          "Set up user tracking and analytics to guide the next round of changes.",
-          "Merged 30 pull requests in the public repo: the landing page, job pages, company sign-up and a salary quiz.",
+          "Authored roughly two-thirds of the commits in the public repo, shipping the landing page, job and company pages, sign-up flows, and a salary quiz.",
+          "Worked directly with the client and designer to refine user flows and drive sign-ups.",
+          "Built interactive Farcaster Frames that render live job listings inside social feeds.",
+          "Built mobile-first, cross-browser pages, improved front-end and back-end performance, and set up PostHog analytics to guide iteration.",
         ],
       },
     ],
@@ -80,11 +77,10 @@ export const employers: Employer[] = [
         to: "May 2024",
         remote: true,
         points: [
-          "Designed and built data visualizations and dashboards with tools such as Chart.js.",
-          "Integrated payment gateways, authentication providers and analytics.",
-          "Hardened the front end against XSS, CSRF and similar attacks.",
-          "Handled complex application state with the Context API and Zustand.",
-          "Introduced linting and formatting to keep the codebase consistent.",
+          "Designed and built financial dashboards and data visualizations with Chart.js.",
+          "Integrated payment gateways, authentication providers, and analytics.",
+          "Hardened the front end against XSS, CSRF, and related web vulnerabilities.",
+          "Managed complex application state with React Context and Zustand.",
         ],
       },
     ],
@@ -99,10 +95,10 @@ export const employers: Employer[] = [
         from: "Jul 2022",
         to: "Jul 2023",
         points: [
-          "Led the development and architecture of the front end.",
-          "Mentored junior developers, reviewed code and ran knowledge-sharing sessions.",
-          "Kept pages fast with code splitting, lazy loading, memoization and tree shaking.",
-          "Worked with designers and product managers to improve user flows and conversion.",
+          "Promoted from junior to senior within six months to lead front-end architecture and development.",
+          "Mentored junior developers, reviewed code, and ran knowledge-sharing sessions.",
+          "Improved page performance with code splitting, lazy loading, memoization, and tree shaking.",
+          "Partnered with designers and product managers to improve user flows and conversion.",
         ],
       },
       {
@@ -111,9 +107,8 @@ export const employers: Employer[] = [
         to: "Jul 2022",
         remote: true,
         points: [
-          "Turned Figma designs into responsive, working pages for phone, tablet and desktop.",
-          "Tested and debugged the front end across the major browsers.",
-          "Managed application-wide state with React context, and took part in regular code reviews.",
+          "Translated Figma designs into responsive pages for phone, tablet, and desktop.",
+          "Managed application-wide state with React Context and contributed through regular code reviews.",
         ],
       },
     ],
@@ -123,7 +118,7 @@ export const employers: Employer[] = [
 export const contributions = [
   {
     project: "Alchemix",
-    text: "Fixed the bug that stopped people depositing wstETH on Arbitrum, plus pages that loaded forever.",
+    text: "Fixed the bug that stopped people depositing wstETH on Arbitrum, plus pages that loaded forever. Deposits to that vault grew 30% within a week.",
     href: "https://github.com/alchemix-finance/alchemix-v2-frontend/pull/568",
     link: "See the fix",
   },
@@ -145,21 +140,21 @@ export const skills = [
   {
     area: "Front end",
     items:
-      "TypeScript, JavaScript, React, Next.js, Vue, Tailwind CSS, Chakra UI, HTML, CSS and Sass, state management",
+      "TypeScript, JavaScript, React, Next.js, Vue, Tailwind CSS, Chakra UI, three.js, Zustand, HTML, CSS, Sass",
   },
   {
     area: "Back end",
     items:
-      "Node.js, Express, REST and GraphQL APIs, API design and documentation, databases",
+      "Node.js, Express, Python, FastAPI, PostgreSQL, Supabase, Shopify, REST and GraphQL APIs",
   },
   {
-    area: "AI",
+    area: "AI & systems",
     items:
-      "Claude and Claude Code, Cursor, local LLMs, AI-assisted development",
+      "Claude, Claude Code, Cursor, local LLMs, Swift, C++, ROS 2, ESP32",
   },
   {
     area: "Web3",
     items:
-      "Solidity, wagmi, viem, sign-in with Ethereum, ENS, Farcaster Frames",
+      "Solidity, wagmi, viem, Sign-In with Ethereum, ENS, Farcaster Frames",
   },
 ] as const;
