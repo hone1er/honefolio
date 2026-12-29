@@ -44,6 +44,11 @@ function ProjectText({
 
 const more = [
   {
+    title: "hone-web3-ui",
+    href: "https://www.npmjs.com/package/hone-web3-ui",
+    text: "Published npm package of drop-in Ethereum React components built with wagmi, viem and shadcn/ui: tipping, payments, token gating, ENS/SIWE identity, approvals, vaults and governance.",
+  },
+  {
     title: "MopedGame",
     href: "https://github.com/hone1er/mopedgame",
     text: "Ride and wrench on two-stroke mopeds around the Bay Area. Unity and C#, with every model generated in Blender by script.",
