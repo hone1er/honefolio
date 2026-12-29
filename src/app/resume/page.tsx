@@ -30,7 +30,7 @@ const projects = [
     title: "OrbitScan",
     date: "2026",
     href: "https://github.com/hone1er/orbitscan-studio",
-    text: "Open-source iPhone app, FastAPI studio, ESP32 turntable rigs, and an active vision MCP server that lets AI agents steer the rig to inspect scans and build editable CAD. 60+ GitHub stars.",
+    text: "Open-source iPhone app, FastAPI studio, ESP32 turntable rigs, and an active vision MCP server that lets AI agents steer the rig to inspect scans and build editable CAD. 80+ GitHub stars.",
   },
   {
     title: "Jarvis for Home Assistant",

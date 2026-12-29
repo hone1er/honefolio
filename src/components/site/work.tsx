@@ -249,7 +249,7 @@ export function Work() {
         >
           <p>
             Photograph an object with an iPhone and get a 3D model in true
-            millimeters, then turn that into CAD you can edit. 60+ GitHub stars.
+            millimeters, then turn that into CAD you can edit. 80+ GitHub stars.
           </p>
           <p>
             An active vision MCP server lets AI agents steer the turntable and
