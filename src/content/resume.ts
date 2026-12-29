@@ -150,7 +150,7 @@ export const skills = [
   {
     area: "AI & systems",
     items:
-      "Claude, Claude Code, Cursor, local LLMs, Swift, C++, ROS 2, ESP32",
+      "MCP, Claude, Claude Code, Cursor, local LLMs, Swift, C++, ROS 2, ESP32",
   },
   {
     area: "Web3",

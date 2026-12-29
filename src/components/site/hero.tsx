@@ -6,11 +6,6 @@ import { mailto, site } from "~/content/site";
 /** Jumps to the projects in the Work section, so the ids must match the ones there. */
 const projects = [
   {
-    id: "pedal-code-army",
-    name: "Pedal Code Army",
-    text: "My shop for 3D-printed moped parts, plus a web game.",
-  },
-  {
     id: "trails",
     name: "Trails",
     text: "At Herd: turns Ethereum tasks into apps anyone can run.",
@@ -19,6 +14,11 @@ const projects = [
     id: "interested",
     name: "Interested.fyi",
     text: "A web3 job board, built for a client.",
+  },
+  {
+    id: "pedal-code-army",
+    name: "Pedal Code Army",
+    text: "My shop for 3D-printed moped parts, plus a web game.",
   },
   {
     id: "orbitscan",

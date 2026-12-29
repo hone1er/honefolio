@@ -30,13 +30,13 @@ const projects = [
     title: "OrbitScan",
     date: "2026",
     href: "https://github.com/hone1er/orbitscan-studio",
-    text: "Open-source iPhone app, FastAPI studio, and ESP32 turntable rigs that turn photos into true-to-size 3D scans and editable CAD. 60+ GitHub stars.",
+    text: "Open-source iPhone app, FastAPI studio, ESP32 turntable rigs, and an active vision MCP server that lets AI agents steer the rig to inspect scans and build editable CAD. 60+ GitHub stars.",
   },
   {
     title: "Jarvis for Home Assistant",
     date: "2026",
     href: "https://github.com/hone1er/ha-automation-advisor",
-    text: "Open-source integration that suggests and fixes home automations with AI, replaying each idea against the home's own history first.",
+    text: "Open-source integration combining fast decision-tree models for live room control with LLM-written YAML automations replayed against home history before activation.",
   },
 ];
 
